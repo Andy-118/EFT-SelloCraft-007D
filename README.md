@@ -1,19 +1,19 @@
 # DSY1102 / EVALUACIÓN FINAL TRANVERSAL
-Caso 26 · SelloCraft
-Sistema de gestión de taller de sellos personalizados
-Evaluación Final Transversal · 2026-2 · Sección 007D · Caso asignado
+# Caso 26 · SelloCraft
+###  Sistema de gestión de taller de sellos personalizados
+#### Evaluación Final Transversal · 2026-2 · Sección 007D · Caso asignado
 
-Identificación del equipo y asignación
-Integrante 1: Andrés Álvarez Villalobos
-Sección: 007D Fecha: 11-12-2026
-URL del repositorio público: ______________________________
-Variantes asignadas por el docente: R2 / I2
-Docente: Ricardo Gonzalez Vejar
+## Identificación del equipo y asignación
+#### Integrante 1: Andrés Álvarez Villalobos
+#### Sección: 007D Fecha: 11-12-2026
+#### URL del repositorio público:  https://github.com/Andy-118/sellos-app.git
+#### Variantes asignadas por el docente: R2 / I2
+#### Docente: Ricardo Gonzalez Vejar
 
 
-Contexto del texto
+## Contexto del texto
 El caso es un sistema para gestionar solicitudes de sellos. EL software a exponer es de  una empresa que fabrica sellos y necesita llevar el control de los pedidos que le hacen sus clientes.
- Qué es una solicitud (la "orden de sello")
+Qué es una solicitud (la "orden de sello")
 Es un pedido de sellos con un código (SEL-0001), una descripción, una cantidad de unidades (1 a 100) y un estado (Pendiente, En proceso o Finalizada). Todo pedido nuevo parte en Pendiente. Hay dos tipos de sello:
 
 SelloManual: se arma con caracteres (1 a 500) y un material, goma o polímero. El costo es unidades × caracteres × tarifa ($50 la goma, $150 el polímero).
@@ -45,7 +45,7 @@ EA3: que sepas diseñar la base de datos y conectarla de forma segura.
 Git: que se vea con claridad qué aportó cada integrante de la pareja.
 
 
-# Solicitudes de sellos (DSY1102) – JavaFX + MySQL
+## Solicitudes de sellos (DSY1102) – JavaFX + MySQL
 
  Cómo ejecutar en IntelliJ IDEA
 1. Ejecuta `src/main/resources/sql/schema.sql` en MySQL (Workbench o consola). Crea la BD `sellos_db`, las tablas y datos ficticios.
