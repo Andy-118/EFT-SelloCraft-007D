@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" styleClass="raiz" prefWidth="780" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.sellos.controller.FormularioController">
+    <padding>
+        <Insets bottom="16" left="18" right="18" top="16"/>
+    </padding>
+    <Label fx:id="lblTitulo" styleClass="titulo-formulario" text="Solicitud"/>
+
+    <HBox spacing="22">
+        <!-- Columna izquierda: solicitud -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label styleClass="seccion" text="Datos de la solicitud"/>
+            <GridPane hgap="10" vgap="8">
+                <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="SEL-0001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Descripción" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Unidades (1-100)" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtCantidad" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Tipo de sello" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione..."
+                          GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            </GridPane>
+
+            <Label styleClass="seccion" text="SelloManual"/>
+            <GridPane hgap="10" vgap="8">
+                <Label text="Caracteres (1-500)" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCaracteres" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Material" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+
+            <Label styleClass="seccion" text="SelloAutomatico"/>
+            <GridPane hgap="10" vgap="8">
+                <Label text="Tamaño" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbTamano" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Tinta" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbTinta" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Columna derecha: comprador -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label styleClass="seccion" text="Comprador (entidad relacionada)"/>
+            <Label text="Seleccione uno existente:"/>
+            <ComboBox fx:id="cmbCompradores" maxWidth="Infinity" promptText="Compradores registrados"/>
+            <Button onAction="#onNuevoComprador" text="Registrar comprador nuevo"/>
+            <GridPane hgap="10" vgap="8">
+                <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCodComprador" promptText="ENT-0001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtNombreComprador" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Correo" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtCorreoComprador" promptText="nombre@dominio.cl"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblError" styleClass="etiqueta-error" wrapText="true"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onCancelar" text="Cancelar" cancelButton="true"/>
+        <Button fx:id="btnGuardar" onAction="#onGuardar" styleClass="boton-primario" text="Guardar" defaultButton="true"/>
+    </HBox>
+</VBox>

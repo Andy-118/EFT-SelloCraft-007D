@@ -1,0 +1,72 @@
+/* RF7: hoja de estilos única para todas las vistas y diálogos */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.raiz { -fx-background-color: #f4f6fa; }
+
+.encabezado {
+    -fx-background-color: linear-gradient(to right, #1f3a5f, #2f6290);
+    -fx-padding: 14 20 14 20;
+}
+.titulo { -fx-text-fill: white; -fx-font-size: 21px; -fx-font-weight: bold; }
+.subtitulo { -fx-text-fill: #d6e4f5; }
+.titulo-formulario { -fx-text-fill: #1f3a5f; -fx-font-size: 18px; -fx-font-weight: bold; }
+.seccion {
+    -fx-text-fill: #2f6290;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #c9d6e6 transparent;
+    -fx-padding: 6 0 3 0;
+    -fx-max-width: infinity;
+}
+.barra-inferior { -fx-background-color: #e9eef6; -fx-border-color: #d3dceb transparent transparent transparent; }
+.info { -fx-text-fill: #4a5a70; }
+.etiqueta-error { -fx-text-fill: #c62828; -fx-font-weight: bold; }
+
+.text-field, .combo-box-base {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #b8c4d6;
+    -fx-background-color: white;
+}
+.text-field:focused, .combo-box-base:focused { -fx-border-color: #2f6290; }
+.text-field:disabled, .combo-box-base:disabled { -fx-opacity: 0.55; }
+.text-field:readonly { -fx-background-color: #eef1f6; }
+
+.button {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b8c4d6;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #eaf1fb; }
+.boton-primario { -fx-background-color: #2f6290; -fx-border-color: #2f6290; -fx-text-fill: white; -fx-font-weight: bold; }
+.boton-primario:hover { -fx-background-color: #244d73; }
+.boton-peligro { -fx-text-fill: #b71c1c; -fx-border-color: #e0a3a3; }
+.boton-peligro:hover { -fx-background-color: #fdeaea; }
+
+/* Tabla */
+.table-view { -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #c9d6e6; }
+.table-view .column-header-background { -fx-background-color: #dfe8f4; }
+.table-view .column-header .label { -fx-text-fill: #1f3a5f; -fx-font-weight: bold; }
+.columna-derecha { -fx-alignment: CENTER-RIGHT; }
+
+/* I2: estilo distinto por estado */
+.table-row-cell.fila-pendiente { -fx-background-color: #fff3c4; -fx-border-color: transparent transparent #f0dc8a transparent; }
+.table-row-cell.fila-pendiente .table-cell { -fx-text-fill: #6b5200; }
+
+.table-row-cell.fila-proceso { -fx-background-color: #d9eaff; -fx-border-color: transparent transparent #a9cdf5 transparent; }
+.table-row-cell.fila-proceso .table-cell { -fx-text-fill: #0b3d73; -fx-font-style: italic; }
+
+.table-row-cell.fila-finalizada { -fx-background-color: #d9f4de; -fx-border-color: transparent transparent #a8dbb1 transparent; }
+.table-row-cell.fila-finalizada .table-cell { -fx-text-fill: #1b5e20; -fx-font-weight: bold; }
+
+/* Fila seleccionada: prevalece sobre el color del estado */
+.table-row-cell:filled:selected { -fx-background-color: #1f3a5f; }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: white; }
+
+.dialog-pane { -fx-background-color: #f4f6fa; }
+.dialog-pane .label { -fx-text-fill: #1f3a5f; }
