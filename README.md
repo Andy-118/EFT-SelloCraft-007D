@@ -1,4 +1,4 @@
-DSY1102 / EVALUACIÓN FINAL TRANSVERSAL
+# DSY1102 / EVALUACIÓN FINAL TRANVERSAL
 Caso 26 · SelloCraft
 Sistema de gestión de taller de sellos personalizados
 Evaluación Final Transversal · 2026-2 · Sección 007D · Caso asignado
