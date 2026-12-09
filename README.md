@@ -39,10 +39,38 @@ Las dos variantes que les asignaron
 
 Qué evalúan (por eso la guía tiene esas secciones)
 
-EA1: que sepas programación orientada a objetos (herencia, interfaz, encapsulamiento y polimorfismo).
-EA2: que sepas la arquitectura JavaFX con MVC.
-EA3: que sepas diseñar la base de datos y conectarla de forma segura.
-Git: que se vea con claridad qué aportó cada integrante de la pareja.
+### EA1: Explicacion de jerarquía, interfaz, encapsulamiento, polimorfismo y decisiones del modelo propio.
+Jerarquía. OrdenSello es una clase abstracta con lo común a toda solicitud: código, descripción, cantidad, estado y comprador. SelloManual y SelloAutomatico heredan de ella y agregan sus datos propios. Es abstracta porque no existe una solicitud genérica y así obliga a cada subtipo a definir su costo.
+
+Interfaz. Resumible declara obtenerResumen(), y cada subtipo lo cumple con sus datos. Es una interfaz de negocio ("sé describirme"), distinta de la interfaz DAO ("sé guardar y leer").
+
+Encapsulamiento. Los atributos son private y se accede por getters y setters. El codigo es final y no tiene setter, así que es inmutable después del registro. Las reglas se validan en Validador, no en la pantalla.
+
+Polimorfismo. Cada subtipo redefine calcularValor(). La tabla trabaja con un ObservableList<OrdenSello> y llama calcularValor() sin saber si es manual o automático. Por ejemplo, SEL-0001 da 2 × 10 × 150 = $3.000 y SEL-0002 da 3 × (3.500 + 500) = $12.000.
+### EA2: Explicacion de responsabilidades MVC, eventos, navegación, ObservableList y comunicación con Repository.
+Responsabilidades. El modelo guarda datos y calcula. La vista (FXML y CSS) solo describe la pantalla. El controlador reacciona a eventos y actualiza componentes. El Repository es el único punto de acceso a datos y el DAO ejecuta el SQL. El controlador no contiene SQL.
+
+Eventos. initialize() configura todo al cargar la vista. Los botones usan onAction="#onGuardar" y similares. Además hay listeners: el de txtBuscar hace la búsqueda en tiempo real y el de cmbTipo habilita solo los campos del tipo elegido.
+
+Navegación. El formulario es una ventana modal con showAndWait(). Recibe el repositorio y la solicitud a editar por constructor (setControllerFactory). Al cerrarse, la ventana principal pregunta isGuardado() y se refresca.
+
+ObservableList. La tabla está enlazada con setItems(solicitudes). Cada vez que cambian los datos se hace solicitudes.setAll(...) y la tabla se redibuja sola.
+
+Comunicación con Repository. Los controladores solo conocen SelloRepository. Este recibe OrdenDAO y CompradorDAO como interfaces, y la implementación MySQL se crea solo en Main.
+
+### EA3: Demostracion  del recorrido desde una acción de usuario hasta DAO, base de datos, MER y consultas parametrizadas.
+Recorrido al presionar Guardar:
+
+onGuardar() en el controlador.
+construirOrden() crea el SelloManual o SelloAutomatico.
+SelloRepository.registrar() valida, revisa que el código no exista y aplica el límite de 5 solicitudes (R2).
+MySqlOrdenDAO.insertar() hace los INSERT con PreparedStatement dentro de una transacción.
+MySQL aplica sus restricciones.
+Si no hubo error, el formulario se cierra y MainController.refrescar() actualiza la ObservableList, y con ella la tabla. Si hubo error, se muestra el mensaje y no se actualiza nada.
+
+MER. comprador se relaciona 1 a N con orden_sello, y esta tiene sello_manual y sello_automatico como tablas de subtipo. Se separó así para no tener columnas vacías y no perder información de ningún subtipo. Las claves primarias y foráneas evitan solicitudes huérfanas, y los CHECK y ENUM protegen los datos aunque se entre sin la aplicación.
+
+Consultas parametrizadas. Todo el SQL usa PreparedStatement con ?, nunca valores concatenados. Así, si alguien escribe ' OR '1'='1 en el buscador, se trata como texto y no como parte de la instrucción: se evita la inyección SQL. Los recursos se cierran con try-with-resources.
 
 
 ## Solicitudes de sellos (DSY1102) – JavaFX + MySQL
