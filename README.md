@@ -34,8 +34,8 @@ Guardar todo en la base de datos, de modo que los datos sigan ahí al cerrar y a
 
 Las dos variantes que les asignaron
 
-R2: un comprador no puede tener más de 5 solicitudes, contando todos los estados.
-I2: cada estado se ve con un estilo distinto en las filas de la tabla.
+##### R2: un comprador no puede tener más de 5 solicitudes, contando todos los estados.
+##### I2: cada estado se ve con un estilo distinto en las filas de la tabla.
 
 Qué evalúan (por eso la guía tiene esas secciones)
 
